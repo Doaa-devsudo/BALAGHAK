@@ -157,7 +157,6 @@ def create_chat_model() -> ChatOpenAI:
         raise RuntimeError(f"{key_name} is missing in .env")
     if not model:
         raise RuntimeError(f"{model_name} is missing in .env")
-    is_openrouter = base_url.rstrip("/") == "https://openrouter.ai/api/v1"
     return ChatOpenAI(
         api_key=api_key,
         base_url=base_url,
@@ -166,7 +165,6 @@ def create_chat_model() -> ChatOpenAI:
         timeout=60,
         max_retries=0,  # agent retries are handled by ModelRetryMiddleware
         use_responses_api=False,
-        extra_body={"reasoning": {"enabled": False}} if is_openrouter else None,
     )
 
 
